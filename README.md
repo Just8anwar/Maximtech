@@ -39,4 +39,4 @@ After changing the 3D, run `npm run dev -- --port 5199` and then `npm run stills
 
 Every push to `main` publishes the site through GitHub Actions. This needs **Settings → Pages → Source** set to **GitHub Actions** once.
 
-Licences are in [CREDITS.md](CREDITS.md).
+© 2026 Anouar (Just8anwar). All rights reserved, see [LICENSE](LICENSE). Outside software and fonts keep their own licences, listed in [CREDITS.md](CREDITS.md).

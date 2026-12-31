@@ -19,3 +19,5 @@ No outside 3D models are used. I searched the free CC0 library at mint.gg (Poly 
 | [Archivo](https://github.com/Omnibus-Type/Archivo) font, cut down to the letters used here | The Archivo Project Authors | SIL Open Font License 1.1, see `src/fonts/OFL.txt` |
 
 Sounds are generated in the browser. The pictures in `public/stills` are drawn from the same 3D scene.
+
+The full licence texts are published with the site in `licences.txt`.
