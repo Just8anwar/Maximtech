@@ -17,5 +17,5 @@ for (const [t, k] of path) { for (let i = 1; i <= k; i++) {
 } at = t; }
 await b.close();
 fs.mkdirSync("docs", { recursive: true });
-execSync(`ffmpeg -y -loglevel error -framerate 11 -i ${dir}/%03d.png -vf "fps=7,scale=620:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" docs/maximtech.gif`);
+execSync(`ffmpeg -y -loglevel error -framerate 11 -i ${dir}/%03d.png -vf "fps=6,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=200:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" docs/maximtech.gif`);
 console.log(n, "frames", (fs.statSync("docs/maximtech.gif").size / 1e6).toFixed(1), "MB");
