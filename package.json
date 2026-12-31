@@ -1,0 +1,30 @@
+{
+  "name": "maximtech",
+  "version": "1.0.0",
+  "description": "A 3D website for my online PC tuning service.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "stills": "node scripts/stills.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Just8anwar/maximtech.git"
+  },
+  "author": "Anouar (Just8anwar)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Just8anwar/maximtech/issues"
+  },
+  "homepage": "https://github.com/Just8anwar/maximtech#readme",
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module"
+}

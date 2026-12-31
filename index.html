@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maximtech: online PC tuning for gamers</title>
+<meta name="description" content="I tune gaming PCs online, for players anywhere. Report review $10, live tune-up $25. See which tweaks help, which depend, and which are myths.">
+<meta name="theme-color" content="#1b1713">
+<meta property="og:title" content="Maximtech: online PC tuning for gamers">
+<meta property="og:description" content="Watch a dusty gaming PC come apart, get cleaned and boot up like new. Then let me look at yours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://just8anwar.github.io/Maximtech/">
+<meta property="og:image" content="https://just8anwar.github.io/Maximtech/stills/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="stills/open-wide.webp" type="image/webp" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="stills/open-tall.webp" type="image/webp" media="(max-aspect-ratio: 9/10)">
+<script>
+  (function (d, q) {
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches || q.has("simple");
+    d.className = calm && !q.has("full") ? "simple js" : "full js";
+  })(document.documentElement, new URLSearchParams(location.search));
+</script>
+</head>
+<body>
+<a class="skip" href="#prices">Skip to prices</a>
+
+<header class="bar">
+  <a class="mark" href="#top" data-tone>Maximtech</a>
+  <nav class="partnav" aria-label="Parts" data-tone><ul>{{PARTNAV}}</ul></nav>
+  <div class="bar-end">
+    <button class="sound" type="button" aria-pressed="false" data-tone hidden>Sound off</button>
+    <a class="btn main small" href="{{DISCORD}}" target="_blank" rel="noopener"><span class="wide-only">Open my&nbsp;</span>Discord</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="story">
+    <div class="scene" aria-hidden="true"><canvas></canvas></div>
+    <div class="pin">
+      <section class="open" aria-labelledby="h1">
+        <h1 id="h1">This PC <br>is tired.</h1>
+        <div class="open-copy">
+          <p>Yours might be too. I tune gaming PCs online, for players anywhere in the world, and I tell you which popular tweaks are a waste of time.</p>
+          <p class="actions"><a class="btn main" href="{{DISCORD}}" target="_blank" rel="noopener">Open my Discord</a>
+          <a class="btn" href="{{CHECKER}}" target="_blank" rel="noopener">Check my PC free</a></p>
+          <p class="hint">Scroll to open it up, or tap a part.</p>
+        </div>
+      </section>
+{{CHAPTERS}}
+      <section class="again" id="after" aria-labelledby="again-h">
+        <h2 id="again-h"><span class="full-only">Same PC. Same parts.</span><span class="simple-only">Good as new.</span></h2>
+        {{FINALCOMPARE}}
+      </section>
+      <div class="wipe" hidden><label><span>Before</span><input type="range" min="0" max="1000" value="1000" aria-label="Drag to compare before and after"><span>After</span></label></div>
+      <p class="tip" role="status" hidden></p>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <section class="prices" id="prices" aria-labelledby="prices-h">
+      <h2 id="prices-h">Now yours</h2>
+      <p class="lead">Pick one. Everything is agreed on Discord before you pay, and it all happens online.</p>
+      <div class="offers">
+        <article class="offer review">
+          <p class="price">$10</p>
+          <h3>Report review</h3>
+          <p>Run my free checker, GamingPCCheck, and send me the report. You get a clear list of what to fix, in order, within 48 hours.</p>
+          <ul>
+            <li>You make the changes yourself, step by step</li>
+            <li>The report leaves out your name, PC name, serial numbers and IP address</li>
+            <li>If something is fine, I say so</li>
+          </ul>
+          <p class="actions"><a class="btn" href="{{CHECKER}}" target="_blank" rel="noopener">Check my PC free</a></p>
+        </article>
+        <article class="offer live">
+          <p class="price">$25</p>
+          <h3>Live tune-up</h3>
+          <p>Up to 90 minutes together on screen share. We go through your PC, change what is worth changing, and leave the rest alone.</p>
+          <ul>
+            <li>A Windows restore point comes first, before any change</li>
+            <li>You watch everything, and I explain each step</li>
+            <li>You can stop at any time</li>
+          </ul>
+          <p class="actions"><a class="btn main" href="{{DISCORD}}" target="_blank" rel="noopener">Open my Discord</a></p>
+        </article>
+      </div>
+      <p class="honest">I don't promise an FPS number. It depends on your parts and your games, and anyone who gives you one before looking is guessing.</p>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">How it works</h2>
+      <ol>
+        <li><h3>Check</h3><p>Run GamingPCCheck. It only reads your PC and changes nothing. The report stays with you until you send it.</p></li>
+        <li><h3>Talk</h3><p>Join my Discord, send me the report and tell me what bothers you. We pick the review or a time for the live session.</p></li>
+        <li><h3>Tune</h3><p>You get your fix list, or we do it together. Every change comes with a way to undo it.</p></li>
+      </ol>
+    </section>
+
+    <section class="wont" aria-labelledby="wont-h">
+      <h2 id="wont-h">What I don't do for strangers</h2>
+      <dl>
+        <div><dt>BIOS flashing</dt><dd>If it fails halfway, your PC may not start again. I won't risk that on a PC I can't reach.</dd></div>
+        <div><dt>Memory overclocking</dt><dd>It can look fine for an hour, then crash games or damage files days later.</dd></div>
+        <div><dt>Turning off Defender</dt><dd>It protects your accounts and your files. No tweak is worth losing it.</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Is it safe?</h2>
+      <div class="answers">
+        <details><summary>What if something breaks?</summary><p>We make a Windows restore point before the first change, so there is a way back. I also tell you how to undo each step. A restore point covers system settings and drivers. It is not a backup of your photos and saves, so keep a copy of anything you can't lose.</p></details>
+        <details><summary>Can you see my passwords or private files?</summary><p>I only see what is on your shared screen. Close your mail, chats and browser before we start. I never need a password, and you should never type one while sharing.</p></details>
+        <details><summary>Do I have to install anything?</summary><p>For the review, only GamingPCCheck, and its code is open for anyone to read. For a live session, you also need Discord to share your screen.</p></details>
+        <details><summary>Can this get me banned in a game?</summary><p>I only change Windows, driver and in-game settings. I don't touch game files, and I don't use cheats, injectors or anything that hides from anti-cheat.</p></details>
+        <details><summary>Will you clean the dust out of my PC?</summary><p>Not from here. The dust on this page is real advice, but you do that part. I tell you what to clean and how to do it safely.</p></details>
+        <details><summary>Can I stop halfway?</summary><p>Yes, at any moment and for any reason. Stop sharing your screen and it's over. If you want, we undo what we changed first.</p></details>
+      </div>
+    </section>
+
+    <section class="refund" aria-labelledby="refund-h">
+      <h2 id="refund-h">Refund rule</h2>
+      <p>If I find nothing worth fixing, you get all your money back. The same goes if your fix list is later than 48 hours, or if you stop a live session in the first 15 minutes.</p>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About me</h2>
+      <p>I'm Anouar, a computer science student. I'm Immortal 2 in Valorant, and I have tuned 7 PCs.</p>
+    </section>
+
+    <section class="last" aria-labelledby="last-h">
+      <h2 id="last-h">Tell me what's wrong with your PC</h2>
+      <p class="actions"><a class="btn main" href="{{DISCORD}}" target="_blank" rel="noopener">Open my Discord</a>
+      <a class="btn" href="{{CHECKER}}" target="_blank" rel="noopener">Check my PC free</a></p>
+    </section>
+
+    <footer>
+      <p>Maximtech</p>
+      <p><a class="mode" href="?simple">Simple version, no animation</a></p>
+      <p><a href="https://github.com/Just8anwar/Maximtech/blob/main/CREDITS.md" target="_blank" rel="noopener">Credits</a></p>
+    </footer>
+  </div>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { createStage } from "/src/scene/stage.js";
+const q = new URLSearchParams(location.search);
+try { const t0=performance.now(); window.stage = await createStage(document.querySelector("#c"), { low: q.has("low"), centered: q.has("centered") }); window.took = performance.now()-t0; window.ready = 1; } catch (e) { console.error(e.stack); window.ready = 2; }
+</script>
