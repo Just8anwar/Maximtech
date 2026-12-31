@@ -6,6 +6,9 @@ import {
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
+/** Phones get the same shapes with fewer corners. */
+let fine = true;
+export const setFine = v => { fine = v; };
 export const TAU = Math.PI * 2;
 export const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
 
@@ -15,14 +18,14 @@ export function rand(seed = 1) {
 }
 
 export const box = (w, h, d) => new BoxGeometry(w, h, d);
-export const rbox = (w, h, d, r = 0.02, seg = 2) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
+export const rbox = (w, h, d, r = 0.02, seg = 2) => new RoundedBoxGeometry(w, h, d, fine ? seg : 1, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
 export const cyl = (r, h, seg = 24, r2 = r) => new CylinderGeometry(r, r2, h, seg);
 
 /** Extruded outline in XY, centered on z, with a small bevel that catches the light. */
 export function plate(shape, depth, bevel = 0.008, curve = 18, bevelSegments = 1) {
   const g = new ExtrudeGeometry(shape, {
     depth: Math.max(0.001, depth - bevel * 2), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel,
-    bevelSegments, curveSegments: curve, steps: 1,
+    bevelSegments: fine ? bevelSegments : 1, curveSegments: fine ? curve : Math.max(2, Math.round(curve * 0.45)), steps: 1,
   });
   g.translate(0, 0, -(depth - bevel * 2) / 2);
   return g;
@@ -41,9 +44,9 @@ export function polyShape(points) { const s = new Shape(); points.forEach(([x, y
 export function hole(shape, x, y, r) { const p = new Path(); p.absarc(x, y, r, 0, TAU, true); shape.holes.push(p); return shape; }
 export function slot(shape, x, y, w, h, r = Math.min(w, h) / 2) {
   const p = new Path(), q = rectShape(w, h, r * 0.99, x, y);
-  p.setFromPoints(q.getPoints(4).reverse()); shape.holes.push(p); return shape;
+  p.setFromPoints(q.getPoints(fine ? 4 : 2).reverse()); shape.holes.push(p); return shape;
 }
-export const tube = (points, r, seg = 40, radial = 8) => new TubeGeometry(new CatmullRomCurve3(points, false, "centripetal"), seg, r, radial, false);
+export const tube = (points, r, seg = 40, radial = 8) => new TubeGeometry(new CatmullRomCurve3(points, false, "centripetal"), fine ? seg : Math.ceil(seg * 0.7), r, fine ? radial : Math.min(radial, 7), false);
 export const lathe = (pts, seg = 48) => new LatheGeometry(pts.map(([x, y]) => new Vector2(x, y)), seg);
 
 /** Collects geometry per material and merges it, so a detailed part costs only a few draw calls. */

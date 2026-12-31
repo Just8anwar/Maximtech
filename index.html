@@ -52,7 +52,7 @@
         <h2 id="again-h"><span class="full-only">Same PC. Same parts.</span><span class="simple-only">Good as new.</span></h2>
         {{FINALCOMPARE}}
       </section>
-      <div class="wipe" hidden><label><span>Before</span><input type="range" min="0" max="1000" value="1000" aria-label="Drag to compare before and after"><span>After</span></label></div>
+      <div class="wipe" hidden><label><span>Before</span><input type="range" min="0" max="1000" value="1000" aria-label="Drag to compare before and after"><span>After</span><span class="drag">Drag to compare</span></label></div>
       <p class="tip" role="status" hidden></p>
     </div>
   </div>
@@ -71,7 +71,8 @@
             <li>The report leaves out your name, PC name, serial numbers and IP address</li>
             <li>If something is fine, I say so</li>
           </ul>
-          <p class="actions"><a class="btn" href="{{CHECKER}}" target="_blank" rel="noopener">Check my PC free</a></p>
+          <p class="actions"><a class="btn main" href="{{DISCORD}}" target="_blank" rel="noopener">Open my Discord</a>
+          <a class="btn" href="{{CHECKER}}" target="_blank" rel="noopener">Check my PC free</a></p>
         </article>
         <article class="offer live">
           <p class="price">$25</p>
@@ -109,7 +110,7 @@
     <section class="faq" aria-labelledby="faq-h">
       <h2 id="faq-h">Is it safe?</h2>
       <div class="answers">
-        <details><summary>What if something breaks?</summary><p>We make a Windows restore point before the first change, so there is a way back. I also tell you how to undo each step. A restore point covers system settings and drivers. It is not a backup of your photos and saves, so keep a copy of anything you can't lose.</p></details>
+        <details open><summary>What if something breaks?</summary><p>We make a Windows restore point before the first change, so there is a way back. I also tell you how to undo each step. A restore point covers system settings and drivers. It is not a backup of your photos and saves, so keep a copy of anything you can't lose.</p></details>
         <details><summary>Can you see my passwords or private files?</summary><p>I only see what is on your shared screen. Close your mail, chats and browser before we start. I never need a password, and you should never type one while sharing.</p></details>
         <details><summary>Do I have to install anything?</summary><p>For the review, only GamingPCCheck, and its code is open for anyone to read. For a live session, you also need Discord to share your screen.</p></details>
         <details><summary>Can this get me banned in a game?</summary><p>I only change Windows, driver and in-game settings. I don't touch game files, and I don't use cheats, injectors or anything that hides from anti-cheat.</p></details>

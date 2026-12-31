@@ -26,7 +26,7 @@ function begin() {
   const WINDOWS = [[0.16, 0.45], [0.45, 0.7], [0.7, 0.97]];
   let vh = 1, stage = null, cut = null, T = 0;
 
-  const measure = () => { vh = pin.offsetHeight; };
+  const measure = () => { vh = pin.offsetHeight; const tall = innerWidth / innerHeight < 0.9; for (const c of chapters) { const h = c.tweaks.map(el => el.offsetHeight); c.drop = tall ? h.map(v => Math.max(...h) - v) : [0, 0, 0]; } };
   const toTime = y => { let left = (y - story.offsetTop) / vh * 100; for (let i = 0; i < ACTS.length; i++) { if (left < ACTS[i]) return i + Math.max(0, left / ACTS[i]); left -= ACTS[i]; } return ACTS.length; };
   const toScroll = t => { let y = 0; for (let i = 0; i < ACTS.length; i++) y += ACTS[i] * clamp(t - i); return story.offsetTop + y / 100 * vh; };
   const go = (t, smooth = true) => scrollTo({ top: toScroll(t), behavior: smooth && Math.abs(t - T) < 2.5 ? "smooth" : "instant" });
@@ -38,9 +38,11 @@ function begin() {
     for (const c of chapters) {
       const p = t - c.i, a = ease(ramp(p, 0.06, 0.16)) * (1 - ease(ramp(p, 0.95, 1.03)));
       show(c.el, a); if (a > 0.02) {
+        const near = k => ease(ramp(p, WINDOWS[k][1] - 0.03, WINDOWS[k][1] + 0.03));
+        c.h.style.translate = `0 ${(c.drop[0] + (c.drop[1] - c.drop[0]) * near(0) + (c.drop[2] - c.drop[1]) * near(1)).toFixed(1)}px`;
         c.tweaks.forEach((el, k) => {
-          const [x, y] = WINDOWS[k], v = (k ? ease(ramp(p, x, x + 0.035)) : 1) * (k < 2 ? 1 - ease(ramp(p, y - 0.035, y)) : 1);
-          el.style.setProperty("--y", ((k && p < x + 0.035 ? 1 - v : 0) * 26 - (p > y - 0.035 ? 1 - v : 0) * 26).toFixed(1) + "px");
+          const [x, y] = WINDOWS[k], v = (k ? ease(ramp(p, x, x + 0.024)) : 1) * (k < 2 ? 1 - ease(ramp(p, y - 0.024, y)) : 1);
+          el.style.setProperty("--y", ((k && p < x + 0.024 ? 1 - v : 0) * 26 - (p > y - 0.024 ? 1 - v : 0) * 26).toFixed(1) + "px");
           show(el, v);
         });
         c.h.style.setProperty("--w", (62 + 63 * ease(ramp(p, 0.3, 0.52))).toFixed(1) + "%");
@@ -55,24 +57,24 @@ function begin() {
     const px = t < 8.2 ? -1 : part >= 0.999 ? W + 9 : part <= 0.001 ? -1 : x;
     show(again, ease(ramp(t, 8.34, 8.5)));
     wipe.hidden = t < 8.3; wipe.style.setProperty("--x", px + "px"); wipe.style.setProperty("--o", px > 0 && px < W ? 1 : 0);
+    again.style.setProperty("--x", px + "px"); wipe.style.setProperty("--od", t > 8.72 && px < 60 ? 1 : 0); wipe.style.setProperty("--ob", ramp(px, 90, 160)); wipe.style.setProperty("--oa", ramp(W - px, 90, 160)); bar.classList.toggle("end", t > 8);
     if (cut === null) range.value = Math.round(part * 1000);
     range.style.visibility = t > 8.7 ? "visible" : "hidden";
     stage?.split(t < 8.2 ? null : px);
     const over = sheet.getBoundingClientRect().top < bar.offsetHeight;
-    bar.classList.toggle("over", over); bar.classList.toggle("clear", t < 0.3 || (t > 8.2 && px < W * 0.7));
+    bar.classList.toggle("over", over); bar.classList.toggle("clear", t < 0.3 || t > 8.25);
     for (const el of toned) { const b = el.getBoundingClientRect(); el.classList.toggle("lit", over || (t > 8.2 && px < b.left + b.width / 2)); }
-    again.classList.toggle("bright", px < W / 2);
   }
   function update() {
     T = toTime(scrollY); stage?.seek(T); if (!stage) paint(T);
     const seen = sheet.getBoundingClientRect().top > 0 && !document.hidden;
     if (stage) seen ? stage.start() : (stage.stop(), paint(T));
   }
-  measure(); update();
+  measure(); update(); document.fonts?.ready.then(() => { measure(); update(); });
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", () => { measure(); update(); if (!stage) paint(T); });
   document.addEventListener("visibilitychange", update);
-  range.addEventListener("input", () => { cut = range.value / 1000; paint(T); });
+  range.addEventListener("input", () => { cut = range.value / 1000; stage?.wake(); paint(T); });
 
   const AIM = [0.34, 0.58, 0.84];
   document.addEventListener("click", e => {
@@ -123,6 +125,7 @@ function begin() {
       tip.hidden = !c || p.show > 0.5; if (!tip.hidden) { tip.textContent = c.h.textContent; tip.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - 110)}px, ${e.clientY + 18}px)`; }
     }, { passive: true });
     canvas.addEventListener("pointerdown", e => {
+      stage.wake();
       const p = stage.pick(e.clientX, e.clientY); down = { x: e.clientX, y: e.clientY, dx: 0, p, at: e.timeStamp }; moved = 0;
       if (p?.show > 0.5) { grabbed = p; p.grab = true; canvas.style.cursor = "grabbing"; }
     });

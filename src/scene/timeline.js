@@ -15,6 +15,7 @@ export function layout(aspect) {
     tall,
     intro: tall ? { w: 0.98, h: 0.5, x: 0, y: -0.045 } : { w: mid ? 0.55 : 0.6, h: 0.9, x: 0.19, y: 0.0 },
     side: tall ? { w: 0.94, h: 0.4, x: 0, y: 0.235 } : { w: mid ? 0.48 : 0.52, h: 0.8, x: mid ? 0.24 : 0.2, y: 0 },
+    end: tall ? { w: 0.96, h: 0.56, x: 0, y: -0.02 } : { w: 0.8, h: 0.74, x: 0, y: -0.06 },
     full: tall ? { w: 0.98, h: 0.6, x: 0, y: 0.03 } : { w: 0.9, h: 0.84, x: 0, y: 0 },
   };
 }
@@ -25,7 +26,7 @@ export function cameraPath(shots) {
   const p = new Vector3(), q = new Vector3();
   let solved = [], key = "";
   const solve = (aspect, centered) => {
-    const lay = layout(aspect); if (centered) lay.side = { w: 0.8, h: 0.84, x: 0, y: 0 };
+    const lay = layout(aspect); if (centered) { lay.side = { w: 0.8, h: 0.84, x: 0, y: 0 }; lay.end = { w: 0.86, h: 0.9, x: 0, y: 0 }; }
     solved = shots.map(s => {
       const fov = s.fov ?? 30, place = lay[s.lay ?? "side"], tan = Math.tan((fov / 2) * D);
       const look = new Vector3(...s.look), from = new Vector3();

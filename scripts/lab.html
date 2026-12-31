@@ -2,5 +2,5 @@
 <script type="module">
 import { createStage } from "/src/scene/stage.js";
 const q = new URLSearchParams(location.search);
-try { const t0=performance.now(); window.stage = await createStage(document.querySelector("#c"), { low: q.has("low"), centered: q.has("centered") }); window.took = performance.now()-t0; window.ready = 1; } catch (e) { console.error(e.stack); window.ready = 2; }
+try { const t0=performance.now(); document.fonts.add(await new FontFace("Archivo", "url(/src/fonts/archivo.woff2)", { weight: "400 800", stretch: "62% 125%" }).load()); window.stage = await createStage(document.querySelector("#c"), { low: q.has("low"), centered: q.has("centered") }); window.took = performance.now()-t0; window.ready = 1; } catch (e) { console.error(e.stack); window.ready = 2; }
 </script>

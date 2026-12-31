@@ -19,6 +19,7 @@ export function studioLight(renderer) {
   soft(2.2, 9, -11, 4, 6, 6, 0xfff1df);          // tall strip, left
   soft(1.4, 9, 11, 4, 1, 5, 0xe6f0ff);           // tall strip, right
   soft(7, 1.2, 3, 2.5, 13, 2.2);                 // low band in front
+  soft(13, 7, 5, 6, 15, 1.15);                    // wide and gentle, behind the camera
   soft(6, 3, 6, 7, -11, 3, 0xe6f0ff);            // from behind
   const floor = new Mesh(new BoxGeometry(30, 0.1, 30), new MeshBasicMaterial({ color: 0x1b1a19 })); floor.position.y = -4; s.add(floor);
   const gen = new PMREMGenerator(renderer), map = gen.fromScene(s, 0.02).texture;
@@ -28,19 +29,20 @@ export function studioLight(renderer) {
 /** Full-screen gradient. Left of the split line it is the old room, right of it the studio. */
 export function backdrop() {
   const uniforms = {
-    uSplit: shared.uSplit, uRoom: { value: 0 }, uSize: { value: new Vector2(1, 1) }, uSpot: { value: new Vector2(0.6, 0.5) }, uDim: { value: 1 },
+    uSplit: shared.uSplit, uRoom: { value: 0 }, uSize: { value: new Vector2(1, 1) }, uSpot: { value: new Vector2(0.6, 0.5) }, uDim: { value: 1 }, uOldDim: { value: 1 },
     uD0: { value: new Color("#5b5043") }, uD1: { value: new Color("#100e0c") }, uL0: { value: new Color("#fbfcfc") }, uL1: { value: new Color("#c3cbcf") },
   };
   const m = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
     uniforms, depthTest: false, depthWrite: false, toneMapped: false,
     vertexShader: "void main(){ gl_Position = vec4(position.xy, 1., 1.); }",
-    fragmentShader: /* glsl */ `uniform vec2 uSize, uSpot; uniform float uSplit, uRoom, uDim; uniform vec3 uD0, uD1, uL0, uL1;
+    fragmentShader: /* glsl */ `uniform vec2 uSize, uSpot; uniform float uSplit, uRoom, uDim, uOldDim; uniform vec3 uD0, uD1, uL0, uL1;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       void main(){
         vec2 p = gl_FragCoord.xy / uSize - uSpot; p.x *= min(uSize.x / uSize.y, 1.7);
         float r = smoothstep(.0, 1.05, length(p * vec2(.95, 1.15)));
-        vec3 dark = mix(uD0, uD1, r) * uDim, light = mix(uL0, uL1, r);
-        float k = uRoom * (1. - step(gl_FragCoord.x, uSplit));
+        float old = step(gl_FragCoord.x, uSplit);
+        vec3 dark = mix(uD0, uD1, r) * mix(uDim, uOldDim, old), light = mix(uL0, uL1, r);
+        float k = uRoom * (1. - old);
         gl_FragColor = vec4(mix(dark, light, k), 1.);
         #include <colorspace_fragment>
         gl_FragColor.rgb += (hash(gl_FragCoord.xy) - .5) / 160.;

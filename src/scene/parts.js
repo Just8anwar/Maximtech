@@ -208,27 +208,27 @@ export function buildGPU(mats, detail) {
   const coreGroup = core.build(mats, "core"); g.add(coreGroup);
 
   const lid = new Builder(t);
-  const out = [[-1.45, -0.46], [-1.32, -0.6], [-0.62, -0.6], [-0.5, -0.55], [0.5, -0.55], [0.62, -0.6], [1.38, -0.6], [1.5, -0.44], [1.5, 0.46], [1.38, 0.62], [0.62, 0.62], [0.5, 0.57], [-0.5, 0.57], [-0.62, 0.62], [-1.32, 0.62], [-1.45, 0.48]];
-  const face = polyShape(out); for (const x of [-0.98, 0.02, 1.02]) hole(face, x, 0.01, 0.485);
+  const out = [[-1.5, -0.44], [-1.37, -0.6], [-0.62, -0.6], [-0.5, -0.55], [0.5, -0.55], [0.62, -0.6], [1.42, -0.6], [1.54, -0.44], [1.54, 0.46], [1.42, 0.62], [0.62, 0.62], [0.5, 0.57], [-0.5, 0.57], [-0.62, 0.62], [-1.37, 0.62], [-1.5, 0.46]];
+  const face = polyShape(out); for (const x of [-0.95, 0.01, 0.97]) hole(face, x, 0.01, 0.452);
   lid.add(plate(face, 0.07, 0.02, detail.curve, 2), "plastic", { at: [0, 0, 0.405] });
-  const trim = polyShape(out.map(([x, y]) => [x * 0.965, y * 0.93])); for (const x of [-0.98, 0.02, 1.02]) hole(trim, x, 0.01, 0.515);
+  const trim = polyShape(out.map(([x, y]) => [x * 0.975, y * 0.94])); for (const x of [-0.95, 0.01, 0.97]) hole(trim, x, 0.01, 0.468);
   lid.add(plate(trim, 0.022, 0.006, detail.curve), "dark", { at: [0, 0, 0.445], c: 0xd8dadc });
-  for (const x of [-0.98, 0.02, 1.02]) lid.add(lathe([[0.488, -0.05], [0.5, 0.012], [0.514, 0.02], [0.52, 0.004]], detail.round), "alu", { at: [x, 0.01, 0.45], rot: [Math.PI / 2, 0, 0] });
+  for (const x of [-0.95, 0.01, 0.97]) lid.add(lathe([[0.446, -0.05], [0.452, 0.014], [0.462, 0.021], [0.47, 0.006]], detail.round), "alu", { at: [x, 0.01, 0.45], rot: [Math.PI / 2, 0, 0] });
   // side skirts
   for (const [y, s] of [[0.6, 1], [-0.58, -1]]) for (const x of [-0.98, 1.0]) lid.add(rbox(0.86, 0.035, 0.34, 0.014), "plastic", { at: [x, y - s * 0.005, 0.23] });
   lid.add(rbox(1.05, 0.03, 0.15, 0.012), "dark", { at: [0, 0.565, 0.32] });
   lid.add(rbox(0.62, 0.012, 0.035, 0.005, 1), "light", { at: [0, 0.582, 0.33] });
-  for (const x of [-0.98, 0.02, 1.02]) for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.5; lid.add(rbox(0.32, 0.03, 0.02, 0.006, 1), "plastic", { at: [x + Math.cos(a) * 0.33, 0.01 + Math.sin(a) * 0.33, 0.365], rot: [0, 0, a] }); }
+  for (const x of [-0.95, 0.01, 0.97]) for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.5; lid.add(rbox(0.3, 0.03, 0.02, 0.006, 1), "plastic", { at: [x + Math.cos(a) * 0.3, 0.01 + Math.sin(a) * 0.3, 0.365], rot: [0, 0, a] }); }
   const lidGroup = lid.build(mats, "lid"); g.add(lidGroup);
 
   const rotors = [];
-  const bl = blade({ r0: 0.12, r1: 0.47, chord0: 0.72, chord1: 0.4, sweep: 0.55, pitch0: 0.07, pitch1: 0.055, thick: 0.009, rows: detail.blade, cols: 5 });
-  for (const x of [-0.98, 0.02, 1.02]) {
+  const bl = blade({ r0: 0.12, r1: 0.432, chord0: 0.72, chord1: 0.4, sweep: 0.55, pitch0: 0.07, pitch1: 0.055, thick: 0.009, rows: detail.blade, cols: 5 });
+  for (const x of [-0.95, 0.01, 0.97]) {
     const r = new Builder(t);
     r.add(lathe([[0, 0.05], [0.09, 0.05], [0.128, 0.034], [0.135, -0.03], [0, -0.03]], 36), "plastic", { rot: [Math.PI / 2, 0, 0] });
     r.add(lathe([[0.07, 0.0505], [0.08, 0.054], [0.09, 0.0505]], 36), "copper", { rot: [Math.PI / 2, 0, 0] });
     for (let i = 0; i < 11; i++) r.add(bl, "plastic", { rot: [0, 0, (i / 11) * TAU] });
-    r.add(lathe([[0.462, -0.02], [0.474, -0.02], [0.474, 0.02], [0.462, 0.02], [0.462, -0.02]], detail.round), "plastic", { rot: [Math.PI / 2, 0, 0] });
+    r.add(lathe([[0.428, -0.02], [0.438, -0.02], [0.438, 0.02], [0.428, 0.02], [0.428, -0.02]], detail.round), "plastic", { rot: [Math.PI / 2, 0, 0] });
     const rotor = r.build(mats, "rotor"), p = v3(x, 0.01, 0.41).applyMatrix4(t);
     rotor.position.copy(p); lidGroup.add(rotor); rotors.push(rotor);
   }
@@ -249,8 +249,8 @@ export function buildRAM(mats) {
   for (const s of [1, -1]) {
     const h = new Builder(t);
     const o = polyShape([[-0.675, -0.08], [0.675, -0.08], [0.675, 0.2], [0.6, 0.27], [0.2, 0.27], [0.14, 0.235], [-0.14, 0.235], [-0.2, 0.27], [-0.6, 0.27], [-0.675, 0.2]]);
-    h.add(plate(o, 0.022, 0.006, 4, 2), "dark", { at: [0, 0, s * 0.032], c: 0xe2e4e6 });
-    for (let i = 0; i < 7; i++) for (const k of [-1, 1]) h.add(rbox(0.02, 0.2 - i * 0.012, 0.014, 0.005, 1), "dark", { at: [k * (0.24 + i * 0.055), 0.1, s * 0.046], rot: [0, 0, k * -0.32] });
+    h.add(plate(o, 0.022, 0.006, 4, 2), "satin", { at: [0, 0, s * 0.032] });
+    for (let i = 0; i < 7; i++) for (const k of [-1, 1]) h.add(rbox(0.02, 0.2 - i * 0.012, 0.014, 0.005, 1), "dark", { c: 0x9aa0a4, at: [k * (0.24 + i * 0.055), 0.1, s * 0.046], rot: [0, 0, k * -0.32] });
     h.add(rbox(0.26, 0.012, 0.008, 0.003, 1), "copper", { at: [0, 0.075, s * 0.046] });
     if (s > 0) h.add(rbox(1.18, 0.03, 0.05, 0.01, 1), "alu", { at: [0, 0.255, 0] });
     const side = h.build(mats, "side"); g.add(side); sides.push(side);
@@ -282,19 +282,19 @@ export function buildCooler(mats, detail) {
 /* ---------------------------------------------------------------- cpu --- */
 export function buildCPU(mats, dirt) {
   const g = new Group(), b = new Builder();
-  b.add(plate(rectShape(0.45, 0.45, 0.012), 0.022, 0.003), "pcb");
-  b.add(plate(rectShape(0.4, 0.4, 0.03), 0.02, 0.006, 6, 2), "steel", { at: [0, 0, 0.02], c: 0xe9ecee });
+  b.add(plate(rectShape(0.45, 0.45, 0.012), 0.022, 0.003), "sub");
+  b.add(plate(rectShape(0.4, 0.4, 0.03), 0.02, 0.006, 6, 2), "steel", { at: [0, 0, 0.02], c: 0xb4b9bc });
   const s = polyShape([[-0.17, -0.19], [0.17, -0.19], [0.17, -0.12], [0.19, -0.1], [0.19, 0.1], [0.17, 0.12], [0.17, 0.19], [-0.17, 0.19], [-0.17, 0.12], [-0.19, 0.1], [-0.19, -0.1], [-0.17, -0.12]]);
-  b.add(plate(s, 0.036, 0.008, 6, 3), "steel", { at: [0, 0, 0.045], c: 0xf2f4f5 });
+  b.add(plate(s, 0.036, 0.008, 6, 3), "steel", { at: [0, 0, 0.045], c: 0xb9bec1 });
   for (let i = 0; i < 18; i++) for (let k = 0; k < 18; k++) if (Math.abs(i - 8.5) > 3 || Math.abs(k - 8.5) > 3) b.add(box(0.014, 0.014, 0.004), "gold", { at: [-0.196 + i * 0.023, -0.196 + k * 0.023, -0.012] });
   for (let i = 0; i < 10; i++) b.add(box(0.012, 0.02, 0.01), "copper", { at: [-0.18 + i * 0.04, 0.213, 0.014], c: 0xb8a78c });
   g.add(b.build(mats, "cpu"));
 
   const etched = label(512, 512, (p, w) => {
     p.clearRect(0, 0, w, w); p.fillStyle = "rgba(30,34,36,.85)";
-    p.font = "700 64px Archivo, sans-serif"; p.fillText("CPU", 70, 130);
-    p.font = "500 34px Archivo, sans-serif"; ["8 CORES", "TUNE 0007", "BATCH 48H"].forEach((t, i) => p.fillText(t, 70, 210 + i * 48));
-    for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) if ((x * 7 + y * 5 + x * y) % 3) p.fillRect(330 + x * 12, 330 + y * 12, 12, 12);
+    p.font = "700 64px Archivo, sans-serif"; p.fillText("CPU", 40, 84);
+    p.font = "500 27px Archivo, sans-serif"; ["8 CORES", "TUNE 0007", "BATCH 48H"].forEach((t, i) => p.fillText(t, 250, 48 + i * 34));
+    for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) if ((x * 7 + y * 5 + x * y) % 3) p.fillRect(392 + x * 9, 392 + y * 9, 9, 9);
   });
   const mark = new Mesh(new PlaneGeometry(0.33, 0.33), dress(new MeshStandardMaterial({ map: etched, transparent: true, roughness: 0.6, metalness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }), dirt));
   mark.position.z = 0.0635; g.add(mark);
@@ -302,11 +302,12 @@ export function buildCPU(mats, dirt) {
   // Thermal paste. The old layer is grey, cracked and uneven; the new one is a small bead.
   const oldPaste = new Mesh(new CircleGeometry(0.19, 48, 0, TAU), pasteMaterial());
   oldPaste.position.z = 0.066; g.add(oldPaste);
-  const bead = new Mesh(new SphereGeometry(0.05, 32, 20), new MeshStandardMaterial({ color: 0xb9bdc0, roughness: 0.34, metalness: 0.35 }));
-  bead.position.z = 0.064; g.add(bead);
+  const bead = new Mesh(beadShape(), new MeshStandardMaterial({ color: 0x6c7377, roughness: 0.36, metalness: 0.15 }));
+  bead.position.z = 0.064; bead.castShadow = true; g.add(bead);
   g.userData = { oldPaste, bead };
   return g;
 }
+const beadShape = () => { const g = lathe([[0, 0.062], [0.003, 0.056], [0.008, 0.046], [0.018, 0.037], [0.03, 0.028], [0.039, 0.017], [0.041, 0.008], [0.037, 0], [0, 0]], 40); g.rotateX(Math.PI / 2); return g; };
 function pasteMaterial() {
   const m = new MeshStandardMaterial({ color: 0x8f8f8b, roughness: 0.88, metalness: 0.05, transparent: true });
   m.userData.wipe = { value: 0 };
@@ -315,13 +316,14 @@ function pasteMaterial() {
     s.vertexShader = "varying vec3 vP0;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvP0 = position;");
     s.fragmentShader = "varying vec3 vP0; uniform float uWipeOff; uniform sampler2D uNoiseP;\n" + s.fragmentShader
       .replace("#include <color_fragment>", `#include <color_fragment>
-        vec4 pn = texture2D(uNoiseP, vP0.xy * 1.9); vec4 pf = texture2D(uNoiseP, vP0.xy * 5.);
-        float rad = length(vP0.xy * vec2(1., .92)) + (pn.g - .5) * .11 + (pf.r - .5) * .03;
+        vec4 pn = texture2D(uNoiseP, vP0.xy * 3.1); vec4 pf = texture2D(uNoiseP, vP0.xy * 5.);
+        float rad = length(vP0.xy * vec2(1., .92)) + (pn.r - .5) * .07 + (pf.r - .5) * .035;
         float body = 1. - smoothstep(.15, .165, rad);
-        float crack = smoothstep(.02, .1, abs(pn.g - .52)) ;
+        float crack = smoothstep(.008, .05, abs(pn.g - .52)) ;
         float gone = smoothstep(uWipeOff * 1.5 - .3, uWipeOff * 1.5 - .1, (vP0.x + .2) / .4 + (pf.g - .5) * .25);
-        diffuseColor.rgb *= .62 + .5 * pf.r + .22 * pf.b; diffuseColor.rgb *= mix(.55, 1., crack);
-        diffuseColor.a = body * gone * mix(.75, 1., crack);`);
+        float swirl = texture2D(uNoiseP, vec2(atan(vP0.y, vP0.x) * .5 + length(vP0.xy) * 6., length(vP0.xy) * 9.)).g;
+        diffuseColor.rgb *= .5 + .55 * swirl + .2 * pf.b; diffuseColor.rgb *= mix(.72, 1., crack);
+        diffuseColor.a = body * gone * smoothstep(.12, .42, swirl + .28 - rad);`);
   };
   return m;
 }
@@ -348,9 +350,9 @@ export function buildSSD(mats, dirt) {
   tag.position.set(0.13, 0, 0.0252); g.add(tag);
 
   const c = new Builder();
-  c.add(rbox(0.8, 0.235, 0.03, 0.008), "dark", { at: [0, 0, 0.045] });
-  for (let i = 0; i < 13; i++) c.add(rbox(0.8, 0.0085, 0.07, 0.003, 1), "dark", { at: [0, -0.108 + i * 0.018, 0.085] });
-  for (const x of [-0.34, 0.34]) c.add(rbox(0.022, 0.25, 0.1, 0.006, 1), "steel", { at: [x, 0, 0.07] });
+  c.add(rbox(0.8, 0.235, 0.03, 0.008), "satin", { at: [0, 0, 0.045] });
+  for (let i = 0; i < 13; i++) c.add(rbox(0.8, 0.0085, 0.07, 0.003, 1), "satin", { at: [0, -0.108 + i * 0.018, 0.085] });
+  for (const x of [-0.34, 0.34]) c.add(rbox(0.022, 0.25, 0.1, 0.006, 1), "copper", { at: [x, 0, 0.07] });
   const sink = c.build(mats, "sink"); g.add(sink);
   g.userData = { sink, tag };
   return g;
