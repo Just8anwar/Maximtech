@@ -99,7 +99,7 @@ function begin() {
       const { createStage } = await import("./scene/stage.js");
       await document.fonts.load("700 40px Archivo");
       stage = await createStage(canvas, { low });
-      window.__stage = stage;
+      window.__stage = stage; window.__paint = paint; // for the scripts that take pictures
       stage.jump(T); stage.onframe = s => { paint(s.T); sound?.follow(s); };
       root.classList.add("ready"); update(); play();
       canvas.addEventListener("webglcontextlost", () => { stage.stop(); giveUp(); }, { once: true });

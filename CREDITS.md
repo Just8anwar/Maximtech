@@ -6,7 +6,7 @@ Every 3D model on this site was made for it, in code (`src/scene/parts.js`): the
 
 | Item | Made by | Licence |
 | --- | --- | --- |
-| All models, textures, dust and light effects | Made for this project | MIT, like the rest of the code |
+| All models, textures, dust and light effects | Made for this project | Original work, owned by Anouar (Just8anwar) |
 
 No outside 3D models are used. I searched the free CC0 library at mint.gg (Poly Haven, Kenney, Quaternius, Smithsonian) first, and it has no PC parts.
 

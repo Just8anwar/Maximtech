@@ -38,22 +38,22 @@ export function noiseTexture(size = 256) {
 /** Circuit board: copper lanes under solder mask, vias, silkscreen. One texture serves every board. */
 export function boardTexture(size = 1024) {
   const c = canvas(size, size), p = c.getContext("2d"), r = rand(21), g = size / 128;
-  p.fillStyle = "#15211f"; p.fillRect(0, 0, size, size);
+  p.fillStyle = "#1b3a30"; p.fillRect(0, 0, size, size);
   p.lineCap = p.lineJoin = "round";
   for (let i = 0; i < 26; i++) {
     let x = Math.round(r() * 128) * g, y = Math.round(r() * 128) * g;
     const n = 3 + ((r() * 7) | 0), vertical = r() > 0.5, lengths = [10 + r() * 40, 4 + r() * 10, 10 + r() * 30].map(v => Math.round(v) * g), turn = r() > 0.5 ? 1 : -1;
     for (let k = 0; k < n; k++) {
       const o = k * g * 1.5; let px = x + (vertical ? o : 0), py = y + (vertical ? 0 : o);
-      p.strokeStyle = "#22352f"; p.lineWidth = g * 0.62; p.beginPath(); p.moveTo(px, py);
+      p.strokeStyle = "#2f5e4c"; p.lineWidth = g * 0.62; p.beginPath(); p.moveTo(px, py);
       if (vertical) { py += lengths[0]; p.lineTo(px, py); px += lengths[1] * turn; py += lengths[1]; p.lineTo(px, py); py += lengths[2]; p.lineTo(px, py); }
       else { px += lengths[0]; p.lineTo(px, py); px += lengths[1]; py += lengths[1] * turn; p.lineTo(px, py); px += lengths[2]; p.lineTo(px, py); }
-      p.stroke(); p.fillStyle = "#8d7a4c"; p.beginPath(); p.arc(px, py, g * 0.62, 0, 7); p.fill();
+      p.stroke(); p.fillStyle = "#c4a75c"; p.beginPath(); p.arc(px, py, g * 0.62, 0, 7); p.fill();
       p.fillStyle = "#0b100f"; p.beginPath(); p.arc(px, py, g * 0.26, 0, 7); p.fill();
     }
   }
-  for (let i = 0; i < 260; i++) { p.fillStyle = r() > 0.5 ? "#75683f" : "#263a34"; p.beginPath(); p.arc(r() * size, r() * size, g * (0.22 + r() * 0.25), 0, 7); p.fill(); }
-  p.strokeStyle = p.fillStyle = "rgba(214,222,214,.62)"; p.lineWidth = g * 0.28; p.font = `600 ${g * 2.3}px Archivo, sans-serif`;
+  for (let i = 0; i < 260; i++) { p.fillStyle = r() > 0.5 ? "#75683f" : "#3a6a58"; p.beginPath(); p.arc(r() * size, r() * size, g * (0.22 + r() * 0.25), 0, 7); p.fill(); }
+  p.strokeStyle = p.fillStyle = "rgba(226,234,226,.7)"; p.lineWidth = g * 0.28; p.font = `600 ${g * 2.3}px Archivo, sans-serif`;
   for (let i = 0; i < 46; i++) {
     const x = r() * size, y = r() * size, w = (2 + r() * 6) * g, h = (2 + r() * 4) * g;
     if (r() > 0.45) p.strokeRect(x, y, w, h);

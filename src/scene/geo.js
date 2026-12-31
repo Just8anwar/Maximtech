@@ -49,6 +49,9 @@ export function slot(shape, x, y, w, h, r = Math.min(w, h) / 2) {
 export const tube = (points, r, seg = 40, radial = 8) => new TubeGeometry(new CatmullRomCurve3(points, false, "centripetal"), fine ? seg : Math.ceil(seg * 0.7), r, fine ? radial : Math.min(radial, 7), false);
 export const lathe = (pts, seg = 48) => new LatheGeometry(pts.map(([x, y]) => new Vector2(x, y)), seg);
 
+/** Same, for profiles written from the top of the axis outward. */
+export const dome = (pts, seg) => lathe([...pts].reverse(), seg);
+
 /** Collects geometry per material and merges it, so a detailed part costs only a few draw calls. */
 export class Builder {
   constructor(tilt = null) { this.bins = new Map(); this.tilt = tilt; }

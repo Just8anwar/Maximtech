@@ -1,5 +1,5 @@
 import { CircleGeometry, Group, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, SphereGeometry, Vector3 } from "three";
-import { Builder, TAU, blade, box, cyl, hole, lathe, plate, polyShape, rand, rbox, rectShape, slot, tube, v3 } from "./geo.js";
+import { Builder, TAU, blade, box, cyl, dome, hole, lathe, plate, polyShape, rand, rbox, rectShape, slot, tube, v3 } from "./geo.js";
 import { label } from "./textures.js";
 import { dress, newDirt } from "./materials.js";
 
@@ -30,8 +30,8 @@ export function buildFan(mats, detail, tilt = AXIS_X) {
   g.add(f.build(mats, "frame"));
 
   const r = new Builder(tilt);
-  r.add(lathe([[0, 0.092], [0.15, 0.092], [0.186, 0.08], [0.2, 0.052], [0.2, -0.075], [0, -0.075]], detail.round), "plastic", { rot: [Math.PI / 2, 0, 0] });
-  r.add(lathe([[0.118, 0.093], [0.132, 0.0965], [0.146, 0.093]], detail.round), "copper", { rot: [Math.PI / 2, 0, 0] });
+  r.add(dome([[0, 0.092], [0.15, 0.092], [0.186, 0.08], [0.2, 0.052], [0.2, -0.075], [0, -0.075]], detail.round), "plastic", { rot: [Math.PI / 2, 0, 0] });
+  r.add(dome([[0.118, 0.093], [0.132, 0.0965], [0.146, 0.093]], detail.round), "copper", { rot: [Math.PI / 2, 0, 0] });
   const b = blade({ r0: 0.19, r1: 0.548, chord0: 0.62, chord1: 0.5, sweep: -0.5, pitch0: 0.15, pitch1: 0.1, thick: 0.013, rows: detail.blade, cols: 6 });
   for (let i = 0; i < 9; i++) r.add(b, "plastic", { rot: [0, 0, (i / 9) * TAU] });
   const rotor = r.build(mats, "rotor");
@@ -102,7 +102,7 @@ export function buildCase(mats, detail) {
   const l = new Builder();
   l.add(rbox(3.7, 0.03, 0.05, 0.01, 1), "light", { at: [-0.25, 4.6, 0.93] });
   l.add(rbox(0.02, 3.9, 0.02, 0.008, 1), "light", { at: [1.79, 2.42, 1.085] });
-  l.add(lathe([[0.095, 0], [0.108, 0.004], [0.108, -0.01], [0.095, -0.01]], 32), "light", { at: [2.02, 4.694, 0.72] });
+  l.add(dome([[0.095, 0], [0.108, 0.004], [0.108, -0.01], [0.095, -0.01]], 32), "light", { at: [2.02, 4.694, 0.72] });
   g.add(l.build(mats, "lights"));
   return g;
 }
@@ -213,7 +213,7 @@ export function buildGPU(mats, detail) {
   lid.add(plate(face, 0.07, 0.02, detail.curve, 2), "plastic", { at: [0, 0, 0.405] });
   const trim = polyShape(out.map(([x, y]) => [x * 0.975, y * 0.94])); for (const x of [-0.95, 0.01, 0.97]) hole(trim, x, 0.01, 0.468);
   lid.add(plate(trim, 0.022, 0.006, detail.curve), "dark", { at: [0, 0, 0.445], c: 0xd8dadc });
-  for (const x of [-0.95, 0.01, 0.97]) lid.add(lathe([[0.446, -0.05], [0.452, 0.014], [0.462, 0.021], [0.47, 0.006]], detail.round), "alu", { at: [x, 0.01, 0.45], rot: [Math.PI / 2, 0, 0] });
+  for (const x of [-0.95, 0.01, 0.97]) lid.add(dome([[0.446, -0.05], [0.452, 0.014], [0.462, 0.021], [0.47, 0.006]], detail.round), "alu", { at: [x, 0.01, 0.45], rot: [Math.PI / 2, 0, 0] });
   // side skirts
   for (const [y, s] of [[0.6, 1], [-0.58, -1]]) for (const x of [-0.98, 1.0]) lid.add(rbox(0.86, 0.035, 0.34, 0.014), "plastic", { at: [x, y - s * 0.005, 0.23] });
   lid.add(rbox(1.05, 0.03, 0.15, 0.012), "dark", { at: [0, 0.565, 0.32] });
@@ -225,8 +225,8 @@ export function buildGPU(mats, detail) {
   const bl = blade({ r0: 0.12, r1: 0.432, chord0: 0.72, chord1: 0.4, sweep: 0.55, pitch0: 0.07, pitch1: 0.055, thick: 0.009, rows: detail.blade, cols: 5 });
   for (const x of [-0.95, 0.01, 0.97]) {
     const r = new Builder(t);
-    r.add(lathe([[0, 0.05], [0.09, 0.05], [0.128, 0.034], [0.135, -0.03], [0, -0.03]], 36), "plastic", { rot: [Math.PI / 2, 0, 0] });
-    r.add(lathe([[0.07, 0.0505], [0.08, 0.054], [0.09, 0.0505]], 36), "copper", { rot: [Math.PI / 2, 0, 0] });
+    r.add(dome([[0, 0.05], [0.09, 0.05], [0.128, 0.034], [0.135, -0.03], [0, -0.03]], 36), "plastic", { rot: [Math.PI / 2, 0, 0] });
+    r.add(dome([[0.07, 0.0505], [0.08, 0.054], [0.09, 0.0505]], 36), "copper", { rot: [Math.PI / 2, 0, 0] });
     for (let i = 0; i < 11; i++) r.add(bl, "plastic", { rot: [0, 0, (i / 11) * TAU] });
     r.add(lathe([[0.428, -0.02], [0.438, -0.02], [0.438, 0.02], [0.428, 0.02], [0.428, -0.02]], detail.round), "plastic", { rot: [Math.PI / 2, 0, 0] });
     const rotor = r.build(mats, "rotor"), p = v3(x, 0.01, 0.41).applyMatrix4(t);
@@ -307,7 +307,7 @@ export function buildCPU(mats, dirt) {
   g.userData = { oldPaste, bead };
   return g;
 }
-const beadShape = () => { const g = lathe([[0, 0.062], [0.003, 0.056], [0.008, 0.046], [0.018, 0.037], [0.03, 0.028], [0.039, 0.017], [0.041, 0.008], [0.037, 0], [0, 0]], 40); g.rotateX(Math.PI / 2); return g; };
+const beadShape = () => { const g = dome([[0, 0.062], [0.003, 0.056], [0.008, 0.046], [0.018, 0.037], [0.03, 0.028], [0.039, 0.017], [0.041, 0.008], [0.037, 0], [0, 0]], 40); g.rotateX(Math.PI / 2); return g; };
 function pasteMaterial() {
   const m = new MeshStandardMaterial({ color: 0x8f8f8b, roughness: 0.88, metalness: 0.05, transparent: true });
   m.userData.wipe = { value: 0 };
@@ -322,7 +322,7 @@ function pasteMaterial() {
         float crack = smoothstep(.008, .05, abs(pn.g - .52)) ;
         float gone = smoothstep(uWipeOff * 1.5 - .3, uWipeOff * 1.5 - .1, (vP0.x + .2) / .4 + (pf.g - .5) * .25);
         float swirl = texture2D(uNoiseP, vec2(atan(vP0.y, vP0.x) * .5 + length(vP0.xy) * 6., length(vP0.xy) * 9.)).g;
-        diffuseColor.rgb *= .5 + .55 * swirl + .2 * pf.b; diffuseColor.rgb *= mix(.72, 1., crack);
+        diffuseColor.rgb *= .62 + .3 * swirl + .2 * pf.b; diffuseColor.rgb *= mix(.84, 1., crack);
         diffuseColor.a = body * gone * smoothstep(.12, .42, swirl + .28 - rad);`);
   };
   return m;

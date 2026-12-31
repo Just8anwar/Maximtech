@@ -86,7 +86,7 @@ export async function createStage(canvas, { low = false, centered = false } = {}
     { t: 3.58, look: H, yaw: 8, pitch: 7, fit: [1.12, 0.85] },
     { t: 3.82, look: H, yaw: 26, pitch: 14, fit: [1.2, 0.9] },
     { t: 4.04, look: [0.1, 2.6, 3.5], yaw: 10, pitch: 8, fit: [1.5, 1.4] },
-    { t: 4.3, look: H, yaw: -14, pitch: 17, fit: [1.0, 0.95] },
+    { t: 4.3, look: H, yaw: -14, pitch: 17, fit: [1.2, 1.12] },
     { t: 4.56, look: H, yaw: 7, pitch: 24, fit: [0.92, 0.9] },
     { t: 4.82, look: H, yaw: 24, pitch: 12, fit: [1.15, 1.05] },
     { t: 5.04, look: [0.1, 2.5, 3.5], yaw: 12, pitch: 9, fit: [1.5, 1.3] },
@@ -163,7 +163,8 @@ export async function createStage(canvas, { low = false, centered = false } = {}
       fly(p, T, { from: 3.0 + i * 0.03, to: 3.92, hero: [H[0] + lerp(s * 0.16, 0, match), H[1] + s * 0.36, H[2] + s * -0.12], scale: 1.5, base: face.stick, back: [7.26 + i * 0.03, 7.54 + i * 0.03],
         rot: [lerp(0.34 + s * 0.2, 0.2, match), lerp(-0.36 * s, 0.1, match) - io(seg(T, 3.6, 3.95)) * 0.5, lerp(s * 0.14, 0, match)], park: [0.15 + i * 0.3, 0.75, 1.7 + i * 0.25] });
       p.dirt.uClean.value = io(seg(T, 3.3 + i * 0.05, 3.5 + i * 0.05));
-      const gap = i ? bump(T, 3.52, 3.66, 3.8, 3.9) : 0; p.obj.userData.sides[0].position.set(0.26 * gap, 0, 0.4 * gap);
+      p.holder.position.y -= 0.24 * bump(T, 3.52, 3.66, 3.8, 3.9);
+      const gap = i ? bump(T, 3.52, 3.66, 3.8, 3.9) : 0; p.obj.userData.sides[0].position.set(0.26 * gap, 0, 0.33 * gap);
     });
 
     // processor: the cooler comes off first, the old paste goes, a fresh drop goes on
@@ -179,7 +180,7 @@ export async function createStage(canvas, { low = false, centered = false } = {}
     fly(ssd, T, { from: 5.0, to: 5.92, hero: H, scale: 2.5, back: [7.18, 7.46],
       rot: [-0.62 + io(seg(T, 5.6, 5.95)) * 0.3, 0.42 - io(seg(T, 5.15, 5.95)) * 0.7, 0.06], park: [-1.05, -0.2, 1.55] });
     ssd.dirt.uClean.value = io(seg(T, 5.34, 5.56));
-    const up = bump(T, 5.52, 5.68, 5.82, 5.92); ssd.obj.userData.sink.position.set(-0.05 * up, 0.12 * up, 0.26 * up); ssd.obj.userData.sink.rotation.x = -0.35 * up;
+    const up = bump(T, 5.52, 5.68, 5.82, 5.92); ssd.holder.position.y -= 0.26 * up; ssd.obj.userData.sink.position.set(-0.05 * up, 0.12 * up, 0.24 * up); ssd.obj.userData.sink.rotation.x = -0.35 * up;
 
     // Windows: the clutter flies off, one tidy screen stays
     const show = io(seg(T, 5.98, 6.22)) * (1 - io(seg(T, 6.94, 7.12)));
